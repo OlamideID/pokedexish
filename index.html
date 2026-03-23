@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokédex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ── SPLASH ── -->
+    <div id="splash">
+        <div class="splash-logo">
+            <div class="splash-wordmark">Pokédex</div>
+            <div class="splash-bar"></div>
+        </div>
+    </div>
+
+    <!-- ── APP ── -->
+    <div id="app">
+
+        <!-- TOP BAR -->
+        <nav class="topbar">
+            <a class="topbar-logo" href="#">Poké<em>dex</em></a>
+
+            <div class="search-wrap">
+                <span class="search-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </span>
+                <input id="search-input" type="text" placeholder="Search any Pokémon…" autocomplete="off"
+                    spellcheck="false" />
+                <button id="clear-btn" title="Clear search">✕</button>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="btn-icon" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+                    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="display:none">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-deco"></div>
+            <div class="hero-art">
+                <img class="hero-pika"
+                    src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+                    alt="Pikachu" />
+            </div>
+            <div class="hero-content">
+                <div class="hero-eyebrow">Complete Pokémon Database</div>
+                <h1 class="hero-title">Discover Every<br><em>Pokémon</em></h1>
+                <p class="hero-desc">Search any Pokémon by name to explore stats, abilities, types, and moves.</p>
+                <div class="hero-count">
+                    <div>
+                        <div class="hero-stat-num" id="count-num">—</div>
+                        <div class="hero-stat-label">Pokémon</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-num">18</div>
+                        <div class="hero-stat-label">Types</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-num">9</div>
+                        <div class="hero-stat-label">Generations</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAVORITES SECTION -->
+        <section id="favorites-section">
+            <div class="favorites-header">
+                <h2>
+                    <span class="star-icon">★</span>
+                    <em>Favorites</em>
+                </h2>
+                <button class="fav-clear-btn" id="fav-clear-all">Clear all</button>
+            </div>
+            <div class="favorites-list" id="favorites-list"></div>
+        </section>
+        <hr class="fav-divider" id="fav-divider" style="display:none" />
+
+        <!-- DETAIL PANEL -->
+        <div id="detail-panel"></div>
+
+        <!-- BROWSE GRID -->
+        <section id="browse-section">
+            <div class="browse-header">
+                <h2>Browse <em>All</em></h2>
+                <span class="browse-count" id="browse-count">Loading…</span>
+            </div>
+            <div class="pokemon-grid" id="pokemon-grid">
+                <div id="grid-loader" class="loader-dots"
+                    style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;padding:60px">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- MORE LOADER -->
+        <div id="grid-loader-more">
+            <div class="loader-dots"><span></span><span></span><span></span></div>
+            Loading more…
+        </div>
+
+    </div><!-- /app -->
+
+    <!-- SCROLL TO TOP -->
+    <button id="scroll-top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
